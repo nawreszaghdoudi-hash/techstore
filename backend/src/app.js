@@ -14,7 +14,7 @@ if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 // ⚠️ Doit précéder express.json() : Stripe signe le corps brut de la requête
 app.use('/api/payments/webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
-
+app.get('/', (req, res) => res.json({ name: 'TechStore API', health: '/api/health', products: '/api/products' }));
 app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
